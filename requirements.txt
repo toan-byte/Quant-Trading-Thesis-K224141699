@@ -1,0 +1,15 @@
+pandas
+numpy
+ccxt
+pandas_ta
+scikit-learn
+xgboost
+lightgbm
+shap
+optuna
+streamlit
+plotly
+matplotlib
+python-telegram-bot
+joblib
+sqlalchemy
