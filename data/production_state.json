@@ -1,0 +1,102 @@
+{
+    "equity": 9837.516569666497,
+    "positions": {
+        "INJ_USDT-TIA_USDT": {
+            "pair": "INJ_USDT-TIA_USDT",
+            "side": -1,
+            "entry_price_y": 4.707,
+            "entry_price_x": 0.4626,
+            "entry_z": 0.7721239856079711,
+            "entry_beta": 0.8560593157890054,
+            "size_usdt": 980.9037545969537,
+            "size_y": 528.4872882308583,
+            "size_x": 452.41646636609545,
+            "timestamp": "2025-12-22 23:02:41.503433"
+        },
+        "ARB_USDT-TIA_USDT": {
+            "pair": "ARB_USDT-TIA_USDT",
+            "side": -1,
+            "entry_price_y": 0.1915,
+            "entry_price_x": 0.4648,
+            "entry_z": 0.5745990265677257,
+            "entry_beta": 0.9233874295458014,
+            "size_usdt": 981.1466856084119,
+            "size_y": 510.11391180824387,
+            "size_x": 471.03277380016794,
+            "timestamp": "2025-12-22 23:30:32.446676"
+        },
+        "AVAX_USDT-TIA_USDT": {
+            "pair": "AVAX_USDT-TIA_USDT",
+            "side": -1,
+            "entry_price_y": 12.352,
+            "entry_price_x": 0.4611,
+            "entry_z": 0.5288924142283253,
+            "entry_beta": 0.6159373357331959,
+            "size_usdt": 981.7185380241414,
+            "size_y": 607.5226534565514,
+            "size_x": 374.1958845675899,
+            "timestamp": "2025-12-22 23:46:07.725433"
+        },
+        "DOT_USDT-SEI_USDT": {
+            "pair": "DOT_USDT-SEI_USDT",
+            "side": 1,
+            "entry_price_y": 1.815,
+            "entry_price_x": 0.1131,
+            "entry_z": -0.5745608402420028,
+            "entry_beta": 0.6040131731421364,
+            "size_usdt": 983.7486924833377,
+            "size_y": 613.30462177954,
+            "size_x": 370.44407070379776,
+            "timestamp": "2025-12-23 00:50:44.199540"
+        },
+        "AAVE_USDT-SEI_USDT": {
+            "pair": "AAVE_USDT-SEI_USDT",
+            "side": -1,
+            "entry_price_y": 156.95,
+            "entry_price_x": 0.1133,
+            "entry_z": 2.7288714884117176,
+            "entry_beta": 0.3069916604179434,
+            "size_usdt": 983.7486924833377,
+            "size_y": 752.6816905386828,
+            "size_x": 231.06700194465486,
+            "timestamp": "2025-12-23 00:52:53.009079"
+        },
+        "OP_USDT-SEI_USDT": {
+            "pair": "OP_USDT-SEI_USDT",
+            "side": -1,
+            "entry_price_y": 0.2761,
+            "entry_price_x": 0.1132,
+            "entry_z": 0.520538875110057,
+            "entry_beta": 0.788915427320186,
+            "size_usdt": 983.7486924833377,
+            "size_y": 549.9134712908163,
+            "size_x": 433.83522119252126,
+            "timestamp": "2025-12-23 00:53:40.404990"
+        },
+        "1000BONK_USDT-NEAR_USDT": {
+            "pair": "1000BONK_USDT-NEAR_USDT",
+            "side": -1,
+            "entry_price_y": 0.008217,
+            "entry_price_x": 1.553,
+            "entry_z": 0.5503467607555794,
+            "entry_beta": 0.7317119593475796,
+            "size_usdt": 983.7516569666498,
+            "size_y": 568.0804198737976,
+            "size_x": 415.67123709285215,
+            "timestamp": "2025-12-23 00:57:38.662389"
+        },
+        "NEAR_USDT-TIA_USDT": {
+            "pair": "NEAR_USDT-TIA_USDT",
+            "side": 1,
+            "entry_price_y": 1.552,
+            "entry_price_x": 0.461,
+            "entry_z": -0.5215532525921077,
+            "entry_beta": 0.7876010362591276,
+            "size_usdt": 983.7516569666498,
+            "size_y": 550.3194711865488,
+            "size_x": 433.43218578010095,
+            "timestamp": "2025-12-23 00:58:55.006749"
+        }
+    },
+    "updated_at": "2025-12-23T00:58:55.006749"
+}

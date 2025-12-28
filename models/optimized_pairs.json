@@ -1,0 +1,306 @@
+[
+    {
+        "pair": "ARB_USDT-TIA_USDT",
+        "y": "ARB_USDT",
+        "x": "TIA_USDT",
+        "beta": 0.9568115401622647,
+        "alpha": -2.073920355872778,
+        "p_value": 0.0016432136159132864,
+        "hurst": 0.4348942215406631,
+        "half_life": 98.36219225994522,
+        "overlap_days": 181,
+        "optimized_params": {
+            "z_entry": 1.5,
+            "z_exit": -0.5,
+            "z_sl_margin": 2.0,
+            "sharpe_train": 1.049080494824355,
+            "sharpe_test": -2.5385318013021325,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "ETC_USDT-FET_USDT",
+        "y": "ETC_USDT",
+        "x": "FET_USDT",
+        "beta": 0.2492947228633579,
+        "alpha": 3.2131962995909973,
+        "p_value": 0.0017988663819118807,
+        "hurst": 0.4774139069312211,
+        "half_life": 253.09959237882958,
+        "overlap_days": 468,
+        "optimized_params": {
+            "z_entry": 4.1,
+            "z_exit": -0.3,
+            "z_sl_margin": 2.0,
+            "sharpe_train": 0.318390393106488,
+            "sharpe_test": -0.21063742056525822,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "DOGE_USDT-FET_USDT",
+        "y": "DOGE_USDT",
+        "x": "FET_USDT",
+        "beta": 0.3642508579978083,
+        "alpha": -2.1959363120781776,
+        "p_value": 0.004492036141420827,
+        "hurst": 0.4594202979819718,
+        "half_life": 226.7284796661842,
+        "overlap_days": 468,
+        "optimized_params": {
+            "z_entry": 1.9,
+            "z_exit": 0.10000000000000009,
+            "z_sl_margin": 2.0,
+            "sharpe_train": 1.3356016404894362,
+            "sharpe_test": -0.9918178202434468,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "OP_USDT-SEI_USDT",
+        "y": "OP_USDT",
+        "x": "SEI_USDT",
+        "beta": 0.4862551375074272,
+        "alpha": 1.3574395867877265,
+        "p_value": 0.014927296021801768,
+        "hurst": 0.4933053758737246,
+        "half_life": 207.01961036943248,
+        "overlap_days": 256,
+        "optimized_params": {
+            "z_entry": 3.0999999999999996,
+            "z_exit": 0.30000000000000004,
+            "z_sl_margin": 2.0,
+            "sharpe_train": -0.18476707498293932,
+            "sharpe_test": 0.19955669771402273,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "1000BONK_USDT-ETH_USDT",
+        "y": "1000BONK_USDT",
+        "x": "ETH_USDT",
+        "beta": 1.8893386951805873,
+        "alpha": -19.084879573703365,
+        "p_value": 0.022315090448865312,
+        "hurst": 0.4973492465468307,
+        "half_life": 176.44287886820618,
+        "overlap_days": 159,
+        "optimized_params": {
+            "z_entry": 1.5,
+            "z_exit": 0.30000000000000004,
+            "z_sl_margin": 2.0,
+            "sharpe_train": 1.565917796336028,
+            "sharpe_test": 0.6157601314914037,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "1000BONK_USDT-BNB_USDT",
+        "y": "1000BONK_USDT",
+        "x": "BNB_USDT",
+        "beta": 1.104662070061258,
+        "alpha": -10.708371754459533,
+        "p_value": 0.02989397563901352,
+        "hurst": 0.530244297200982,
+        "half_life": 198.76250137499747,
+        "overlap_days": 159,
+        "optimized_params": {
+            "z_entry": 1.5,
+            "z_exit": 0.30000000000000004,
+            "z_sl_margin": 2.0,
+            "sharpe_train": 3.1381444577769315,
+            "sharpe_test": 0.6866930611984131,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "NEAR_USDT-TIA_USDT",
+        "y": "NEAR_USDT",
+        "x": "TIA_USDT",
+        "beta": -0.7430402280221652,
+        "alpha": 3.437529348507756,
+        "p_value": 0.0336729898352164,
+        "hurst": 0.4247005657996711,
+        "half_life": 271.39253392876276,
+        "overlap_days": 181,
+        "optimized_params": {
+            "z_entry": 2.3,
+            "z_exit": -0.09999999999999998,
+            "z_sl_margin": 3.0,
+            "sharpe_train": 1.460766558135103,
+            "sharpe_test": -1.4513011439681422,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "AVAX_USDT-TIA_USDT",
+        "y": "AVAX_USDT",
+        "x": "TIA_USDT",
+        "beta": 0.19368603638812212,
+        "alpha": 3.1636792284672324,
+        "p_value": 0.03407519524084835,
+        "hurst": 0.5063209467631625,
+        "half_life": 260.1151314950658,
+        "overlap_days": 181,
+        "optimized_params": {
+            "z_entry": 2.8999999999999995,
+            "z_exit": 0.10000000000000009,
+            "z_sl_margin": 2.0,
+            "sharpe_train": 1.3395575440994514,
+            "sharpe_test": -0.6868462642585785,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "1000BONK_USDT-NEAR_USDT",
+        "y": "1000BONK_USDT",
+        "x": "NEAR_USDT",
+        "beta": 0.9112783596738796,
+        "alpha": -5.4348273231977835,
+        "p_value": 0.040893456295720526,
+        "hurst": 0.495436269729611,
+        "half_life": 160.84147587595282,
+        "overlap_days": 159,
+        "optimized_params": {
+            "z_entry": 3.8999999999999995,
+            "z_exit": 0.30000000000000004,
+            "z_sl_margin": 5.0,
+            "sharpe_train": -2.370491836836751,
+            "sharpe_test": -0.37713218570966844,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "OP_USDT-TIA_USDT",
+        "y": "OP_USDT",
+        "x": "TIA_USDT",
+        "beta": 0.6540880265895114,
+        "alpha": -0.5769357096216441,
+        "p_value": 0.04662637079706475,
+        "hurst": 0.4997424881158533,
+        "half_life": 217.19403015118596,
+        "overlap_days": 181,
+        "optimized_params": {
+            "z_entry": 1.5,
+            "z_exit": -0.5,
+            "z_sl_margin": 3.0,
+            "sharpe_train": 0.32867635952415525,
+            "sharpe_test": -1.4509569777346836,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "INJ_USDT-TIA_USDT",
+        "y": "INJ_USDT",
+        "x": "TIA_USDT",
+        "beta": 0.7250348925075044,
+        "alpha": 1.5938699001702676,
+        "p_value": 0.05558493765683181,
+        "hurst": 0.46456203845894334,
+        "half_life": 181.53047796435067,
+        "overlap_days": 181,
+        "optimized_params": {
+            "z_entry": 3.0999999999999996,
+            "z_exit": -0.5,
+            "z_sl_margin": 2.0,
+            "sharpe_train": 2.1403313137306865,
+            "sharpe_test": -0.7826770075800865,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "AAVE_USDT-SEI_USDT",
+        "y": "AAVE_USDT",
+        "x": "SEI_USDT",
+        "beta": 0.1713998748120948,
+        "alpha": 4.70205570484759,
+        "p_value": 0.06352330412241276,
+        "hurst": 0.4798458685104268,
+        "half_life": 294.9446793121018,
+        "overlap_days": 256,
+        "optimized_params": {
+            "z_entry": 3.6999999999999993,
+            "z_exit": -0.3,
+            "z_sl_margin": 3.0,
+            "sharpe_train": -0.3613260450533054,
+            "sharpe_test": -0.6560812297690888,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "1000BONK_USDT-FET_USDT",
+        "y": "1000BONK_USDT",
+        "x": "FET_USDT",
+        "beta": 0.5453674522221434,
+        "alpha": -4.163703641910547,
+        "p_value": 0.06654054448294007,
+        "hurst": 0.4950300139883555,
+        "half_life": 172.01697562154126,
+        "overlap_days": 159,
+        "optimized_params": {
+            "z_entry": 3.6999999999999993,
+            "z_exit": 0.30000000000000004,
+            "z_sl_margin": 2.0,
+            "sharpe_train": -2.3539905691251177,
+            "sharpe_test": 0.17041532772629356,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "1000BONK_USDT-BCH_USDT",
+        "y": "1000BONK_USDT",
+        "x": "BCH_USDT",
+        "beta": 0.9249452490094698,
+        "alpha": -9.43485757411127,
+        "p_value": 0.1146565916104399,
+        "hurst": 0.46719661889690883,
+        "half_life": 246.15148862536427,
+        "overlap_days": 159,
+        "optimized_params": {
+            "z_entry": 3.0999999999999996,
+            "z_exit": -0.5,
+            "z_sl_margin": 2.0,
+            "sharpe_train": 1.6394947451642292,
+            "sharpe_test": 0.9125270920977293,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "DOT_USDT-SEI_USDT",
+        "y": "DOT_USDT",
+        "x": "SEI_USDT",
+        "beta": 0.3382415520908129,
+        "alpha": 2.19998024178213,
+        "p_value": 0.12010658316371081,
+        "hurst": 0.5045991054302058,
+        "half_life": 328.69180098108916,
+        "overlap_days": 256,
+        "optimized_params": {
+            "z_entry": 4.1,
+            "z_exit": -0.5,
+            "z_sl_margin": 2.0,
+            "sharpe_train": 1.09927852139116,
+            "sharpe_test": 0.4143922257605589,
+            "oos_start_date": "2024-06-01"
+        }
+    },
+    {
+        "pair": "1000BONK_USDT-ETC_USDT",
+        "y": "1000BONK_USDT",
+        "x": "ETC_USDT",
+        "beta": 1.9341323734579687,
+        "alpha": -10.395843735526537,
+        "p_value": 0.1254690522906552,
+        "hurst": 0.46844349705796806,
+        "half_life": 264.52767692275046,
+        "overlap_days": 159,
+        "optimized_params": {
+            "z_entry": 3.3,
+            "z_exit": 0.10000000000000009,
+            "z_sl_margin": 2.0,
+            "sharpe_train": 2.290096796326019,
+            "sharpe_test": 0.03184189942000731,
+            "oos_start_date": "2024-06-01"
+        }
+    }
+]

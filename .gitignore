@@ -1,20 +1,16 @@
-# Bỏ qua môi trường ảo
+# Chặn file môi trường (Chứa API Key) -> CỰC QUAN TRỌNG
+.env
+
+# Chặn thư mục ảo python
 venv/
 __pycache__/
 
-# Bỏ qua dữ liệu (Nặng lắm đừng up lên Git)
-data/
-*.csv
-*.xlsx
+# Chặn dữ liệu quá nặng (Nếu file parquet > 100MB thì chặn, nhỏ thì cứ up)
+# data/raw/
+# data/processed/
 
-# Bỏ qua Database & Model (Sẽ tạo lại khi chạy)
-*.db
-*.pkl
-*.json
+# Chặn file log rác
+*.log
 
-# Bỏ qua file cấu hình chứa mật khẩu (Quan trọng!)
-.env
-src/config_private.py
-
-# Bỏ qua file hệ thống
+# Chặn các file hệ thống
 .DS_Store

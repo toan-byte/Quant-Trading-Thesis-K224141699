@@ -1,15 +1,26 @@
-pandas
+# ===== Core (Allow pip to choose latest stable for 3.11) =====
 numpy
-ccxt
-pandas_ta
+pandas
+scipy
+
+# ===== Trading & Data =====
+ccxt==4.5.24  # Giữ cố định để đảm bảo ổn định API
+yfinance
+
+# ===== ML / Stats (Allow pip to choose latest stable for 3.11) =====
 scikit-learn
-xgboost
+statsmodels
 lightgbm
-shap
+xgboost
 optuna
-streamlit
-plotly
+shap==0.50.0
+
+# ===== Visualization =====
 matplotlib
-python-telegram-bot
-joblib
-sqlalchemy
+seaborn==0.13.2
+plotly==6.5.0
+
+# ===== Utils =====
+tqdm
+python-dotenv
+requests

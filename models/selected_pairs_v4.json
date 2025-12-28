@@ -1,0 +1,189 @@
+[
+    {
+        "pair": "ARB_USDT-TIA_USDT",
+        "y": "ARB_USDT",
+        "x": "TIA_USDT",
+        "beta": 0.9568115401622647,
+        "alpha": -2.073920355872778,
+        "p_value": 0.0016432136159132864,
+        "hurst": 0.4348942215406631,
+        "half_life": 98.36219225994522,
+        "overlap_days": 181
+    },
+    {
+        "pair": "ETC_USDT-FET_USDT",
+        "y": "ETC_USDT",
+        "x": "FET_USDT",
+        "beta": 0.2492947228633579,
+        "alpha": 3.2131962995909973,
+        "p_value": 0.0017988663819118807,
+        "hurst": 0.4774139069312211,
+        "half_life": 253.09959237882958,
+        "overlap_days": 468
+    },
+    {
+        "pair": "DOGE_USDT-FET_USDT",
+        "y": "DOGE_USDT",
+        "x": "FET_USDT",
+        "beta": 0.3642508579978083,
+        "alpha": -2.1959363120781776,
+        "p_value": 0.004492036141420827,
+        "hurst": 0.4594202979819718,
+        "half_life": 226.7284796661842,
+        "overlap_days": 468
+    },
+    {
+        "pair": "OP_USDT-SEI_USDT",
+        "y": "OP_USDT",
+        "x": "SEI_USDT",
+        "beta": 0.4862551375074272,
+        "alpha": 1.3574395867877265,
+        "p_value": 0.014927296021801768,
+        "hurst": 0.4933053758737246,
+        "half_life": 207.01961036943248,
+        "overlap_days": 256
+    },
+    {
+        "pair": "1000BONK_USDT-ETH_USDT",
+        "y": "1000BONK_USDT",
+        "x": "ETH_USDT",
+        "beta": 1.8893386951805873,
+        "alpha": -19.084879573703365,
+        "p_value": 0.022315090448865312,
+        "hurst": 0.4973492465468307,
+        "half_life": 176.44287886820618,
+        "overlap_days": 159
+    },
+    {
+        "pair": "1000BONK_USDT-BNB_USDT",
+        "y": "1000BONK_USDT",
+        "x": "BNB_USDT",
+        "beta": 1.104662070061258,
+        "alpha": -10.708371754459533,
+        "p_value": 0.02989397563901352,
+        "hurst": 0.530244297200982,
+        "half_life": 198.76250137499747,
+        "overlap_days": 159
+    },
+    {
+        "pair": "NEAR_USDT-TIA_USDT",
+        "y": "NEAR_USDT",
+        "x": "TIA_USDT",
+        "beta": -0.7430402280221652,
+        "alpha": 3.437529348507756,
+        "p_value": 0.0336729898352164,
+        "hurst": 0.4247005657996711,
+        "half_life": 271.39253392876276,
+        "overlap_days": 181
+    },
+    {
+        "pair": "AVAX_USDT-TIA_USDT",
+        "y": "AVAX_USDT",
+        "x": "TIA_USDT",
+        "beta": 0.19368603638812212,
+        "alpha": 3.1636792284672324,
+        "p_value": 0.03407519524084835,
+        "hurst": 0.5063209467631625,
+        "half_life": 260.1151314950658,
+        "overlap_days": 181
+    },
+    {
+        "pair": "1000BONK_USDT-NEAR_USDT",
+        "y": "1000BONK_USDT",
+        "x": "NEAR_USDT",
+        "beta": 0.9112783596738796,
+        "alpha": -5.4348273231977835,
+        "p_value": 0.040893456295720526,
+        "hurst": 0.495436269729611,
+        "half_life": 160.84147587595282,
+        "overlap_days": 159
+    },
+    {
+        "pair": "OP_USDT-TIA_USDT",
+        "y": "OP_USDT",
+        "x": "TIA_USDT",
+        "beta": 0.6540880265895114,
+        "alpha": -0.5769357096216441,
+        "p_value": 0.04662637079706475,
+        "hurst": 0.4997424881158533,
+        "half_life": 217.19403015118596,
+        "overlap_days": 181
+    },
+    {
+        "pair": "INJ_USDT-TIA_USDT",
+        "y": "INJ_USDT",
+        "x": "TIA_USDT",
+        "beta": 0.7250348925075044,
+        "alpha": 1.5938699001702676,
+        "p_value": 0.05558493765683181,
+        "hurst": 0.46456203845894334,
+        "half_life": 181.53047796435067,
+        "overlap_days": 181
+    },
+    {
+        "pair": "1000BONK_USDT-BTC_USDT",
+        "y": "1000BONK_USDT",
+        "x": "BTC_USDT",
+        "beta": 1.7168671576343586,
+        "alpha": -22.758554831347073,
+        "p_value": 0.059148581949450676,
+        "hurst": 0.49763666941649876,
+        "half_life": 188.5973641247922,
+        "overlap_days": 159
+    },
+    {
+        "pair": "AAVE_USDT-SEI_USDT",
+        "y": "AAVE_USDT",
+        "x": "SEI_USDT",
+        "beta": 0.1713998748120948,
+        "alpha": 4.70205570484759,
+        "p_value": 0.06352330412241276,
+        "hurst": 0.4798458685104268,
+        "half_life": 294.9446793121018,
+        "overlap_days": 256
+    },
+    {
+        "pair": "1000BONK_USDT-FET_USDT",
+        "y": "1000BONK_USDT",
+        "x": "FET_USDT",
+        "beta": 0.5453674522221434,
+        "alpha": -4.163703641910547,
+        "p_value": 0.06654054448294007,
+        "hurst": 0.4950300139883555,
+        "half_life": 172.01697562154126,
+        "overlap_days": 159
+    },
+    {
+        "pair": "1000BONK_USDT-BCH_USDT",
+        "y": "1000BONK_USDT",
+        "x": "BCH_USDT",
+        "beta": 0.9249452490094698,
+        "alpha": -9.43485757411127,
+        "p_value": 0.1146565916104399,
+        "hurst": 0.46719661889690883,
+        "half_life": 246.15148862536427,
+        "overlap_days": 159
+    },
+    {
+        "pair": "DOT_USDT-SEI_USDT",
+        "y": "DOT_USDT",
+        "x": "SEI_USDT",
+        "beta": 0.3382415520908129,
+        "alpha": 2.19998024178213,
+        "p_value": 0.12010658316371081,
+        "hurst": 0.5045991054302058,
+        "half_life": 328.69180098108916,
+        "overlap_days": 256
+    },
+    {
+        "pair": "1000BONK_USDT-ETC_USDT",
+        "y": "1000BONK_USDT",
+        "x": "ETC_USDT",
+        "beta": 1.9341323734579687,
+        "alpha": -10.395843735526537,
+        "p_value": 0.1254690522906552,
+        "hurst": 0.46844349705796806,
+        "half_life": 264.52767692275046,
+        "overlap_days": 159
+    }
+]
