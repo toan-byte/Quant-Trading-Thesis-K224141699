@@ -12,7 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_PATH = PROJECT_ROOT / "data" / "raw"
 PROCESSED_PATH = PROJECT_ROOT / "data" / "processed"
-LOG_PATH = PROJECT_ROOT / "logs" # Đã sửa để lưu ra thư mục logs gốc
+LOG_PATH = PROJECT_ROOT / "logs"
 
 for p in [PROCESSED_PATH, LOG_PATH]:
     p.mkdir(parents=True, exist_ok=True)
@@ -55,7 +55,7 @@ logger.addHandler(fh)
 
 def calculate_ou_params_vectorized(series, window):
     """
-    Ước lượng tham số OU cho Single Asset. (Logic cũ giữ nguyên)
+    Ước lượng tham số OU cho Single Asset.
     """
     x = series.shift(1)
     y = series

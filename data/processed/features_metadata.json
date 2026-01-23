@@ -2,298 +2,679 @@
     "1000BONK_USDT": {
         "symbol": "1000BONK_USDT",
         "status": "SUCCESS",
-        "rows": 17379,
+        "rows": 18067,
         "error": null,
-        "last_z": -1.65852952003479,
+        "last_z": 0.4627164304256439,
         "start_date": "2023-12-24 14:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "1000FLOKI_USDT": {
         "symbol": "1000FLOKI_USDT",
         "status": "SUCCESS",
-        "rows": 22177,
+        "rows": 22865,
         "error": null,
-        "last_z": -1.3476173877716064,
+        "last_z": 0.4986812472343445,
         "start_date": "2023-06-07 16:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "1000SATS_USDT": {
+        "symbol": "1000SATS_USDT",
+        "status": "SUCCESS",
+        "rows": 17587,
+        "error": null,
+        "last_z": 1.308756947517395,
+        "start_date": "2024-01-13 14:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "AAVE_USDT": {
         "symbol": "AAVE_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.785570502281189,
+        "last_z": 1.085071325302124,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "ADA_USDT": {
         "symbol": "ADA_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -0.9596400260925293,
+        "last_z": 0.5690311789512634,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "AGIX_USDT": {
+        "symbol": "AGIX_USDT",
+        "status": "SUCCESS",
+        "rows": 24763,
+        "error": null,
+        "last_z": 0.0,
+        "start_date": "2023-03-20 14:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "ALGO_USDT": {
+        "symbol": "ALGO_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 0.15297284722328186,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "APE_USDT": {
+        "symbol": "APE_USDT",
+        "status": "SUCCESS",
+        "rows": 32826,
+        "error": null,
+        "last_z": 1.2084134817123413,
+        "start_date": "2022-04-18 15:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "APT_USDT": {
         "symbol": "APT_USDT",
         "status": "SUCCESS",
-        "rows": 26967,
+        "rows": 27655,
         "error": null,
-        "last_z": -1.3839967250823975,
+        "last_z": 1.3493540287017822,
         "start_date": "2022-11-20 02:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "ARB_USDT": {
         "symbol": "ARB_USDT",
         "status": "SUCCESS",
-        "rows": 23234,
+        "rows": 23922,
         "error": null,
-        "last_z": -1.8205349445343018,
+        "last_z": 0.7938037514686584,
         "start_date": "2023-04-24 15:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
-    "ATOM_USDT": {
-        "symbol": "ATOM_USDT",
+    "ARKM_USDT": {
+        "symbol": "ARKM_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 20887,
         "error": null,
-        "last_z": -1.8111977577209473,
-        "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "last_z": 0.638367772102356,
+        "start_date": "2023-08-29 02:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "AR_USDT": {
+        "symbol": "AR_USDT",
+        "status": "SUCCESS",
+        "rows": 36918,
+        "error": null,
+        "last_z": 1.1554865837097168,
+        "start_date": "2021-10-30 03:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "AVAX_USDT": {
         "symbol": "AVAX_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.3891189098358154,
+        "last_z": 1.037507176399231,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "AXS_USDT": {
+        "symbol": "AXS_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 0.7145764827728271,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "BCH_USDT": {
         "symbol": "BCH_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -0.034606385976076126,
+        "last_z": -0.628935694694519,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "BEAMX_USDT": {
+        "symbol": "BEAMX_USDT",
+        "status": "SUCCESS",
+        "rows": 18188,
+        "error": null,
+        "last_z": 0.34411269426345825,
+        "start_date": "2023-12-19 13:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "BNB_USDT": {
         "symbol": "BNB_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -2.042377471923828,
+        "last_z": 1.1992771625518799,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "BOME_USDT": {
+        "symbol": "BOME_USDT",
+        "status": "SUCCESS",
+        "rows": 15309,
+        "error": null,
+        "last_z": 0.4669494032859802,
+        "start_date": "2024-04-17 12:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "BTC_USDT": {
         "symbol": "BTC_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -0.7984883785247803,
+        "last_z": 1.6704742908477783,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "CHZ_USDT": {
+        "symbol": "CHZ_USDT",
+        "status": "SUCCESS",
+        "rows": 42914,
+        "error": null,
+        "last_z": 0.8891127109527588,
+        "start_date": "2021-02-22 07:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "COMP_USDT": {
+        "symbol": "COMP_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 0.8015967011451721,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "CRV_USDT": {
+        "symbol": "CRV_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 0.9372197389602661,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "DOGE_USDT": {
         "symbol": "DOGE_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.7298474311828613,
+        "last_z": 1.0714200735092163,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "DOT_USDT": {
         "symbol": "DOT_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.343514084815979,
+        "last_z": 0.7572272419929504,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "DYDX_USDT": {
+        "symbol": "DYDX_USDT",
+        "status": "SUCCESS",
+        "rows": 37350,
+        "error": null,
+        "last_z": -0.1865125596523285,
+        "start_date": "2021-10-12 03:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "EGLD_USDT": {
+        "symbol": "EGLD_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 0.07860199362039566,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "ENA_USDT": {
+        "symbol": "ENA_USDT",
+        "status": "SUCCESS",
+        "rows": 14901,
+        "error": null,
+        "last_z": 0.9132347106933594,
+        "start_date": "2024-05-04 12:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "ETC_USDT": {
         "symbol": "ETC_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.6628607511520386,
+        "last_z": 0.9824650287628174,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "ETH_USDT": {
         "symbol": "ETH_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.6204168796539307,
+        "last_z": 1.5838704109191895,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "FET_USDT": {
         "symbol": "FET_USDT",
         "status": "SUCCESS",
-        "rows": 24807,
+        "rows": 25495,
         "error": null,
-        "last_z": -1.9506959915161133,
+        "last_z": -1.2580097913742065,
         "start_date": "2023-02-18 02:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "FIL_USDT": {
         "symbol": "FIL_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": 0.14790429174900055,
+        "last_z": 1.2280659675598145,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "GALA_USDT": {
+        "symbol": "GALA_USDT",
+        "status": "SUCCESS",
+        "rows": 37158,
+        "error": null,
+        "last_z": 0.511481523513794,
+        "start_date": "2021-10-20 03:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "GRT_USDT": {
+        "symbol": "GRT_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": -1.1807966232299805,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "HBAR_USDT": {
+        "symbol": "HBAR_USDT",
+        "status": "SUCCESS",
+        "rows": 41594,
+        "error": null,
+        "last_z": 1.1087803840637207,
+        "start_date": "2021-04-18 07:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "ICP_USDT": {
         "symbol": "ICP_USDT",
         "status": "SUCCESS",
-        "rows": 27495,
+        "rows": 28183,
         "error": null,
-        "last_z": -1.350940227508545,
+        "last_z": 1.9008845090866089,
         "start_date": "2022-10-29 02:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "IMX_USDT": {
+        "symbol": "IMX_USDT",
+        "status": "SUCCESS",
+        "rows": 33654,
+        "error": null,
+        "last_z": 0.454238623380661,
+        "start_date": "2022-03-15 03:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "INJ_USDT": {
         "symbol": "INJ_USDT",
         "status": "SUCCESS",
-        "rows": 28479,
+        "rows": 29167,
         "error": null,
-        "last_z": -1.738647699356079,
+        "last_z": 0.09156381338834763,
         "start_date": "2022-09-18 02:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "JUP_USDT": {
+        "symbol": "JUP_USDT",
+        "status": "SUCCESS",
+        "rows": 16383,
+        "error": null,
+        "last_z": 1.24652898311615,
+        "start_date": "2024-03-03 18:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "KAS_USDT": {
+        "symbol": "KAS_USDT",
+        "status": "SUCCESS",
+        "rows": 18199,
+        "error": null,
+        "last_z": 1.04293954372406,
+        "start_date": "2023-12-19 02:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "LDO_USDT": {
         "symbol": "LDO_USDT",
         "status": "SUCCESS",
-        "rows": 27605,
+        "rows": 28293,
         "error": null,
-        "last_z": -2.0575740337371826,
+        "last_z": -0.10963790118694305,
         "start_date": "2022-10-24 12:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "LINK_USDT": {
         "symbol": "LINK_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.9565051794052124,
+        "last_z": 1.2067217826843262,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "LTC_USDT": {
         "symbol": "LTC_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.406881332397461,
+        "last_z": -1.4635505676269531,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "MANA_USDT": {
+        "symbol": "MANA_USDT",
+        "status": "SUCCESS",
+        "rows": 41642,
+        "error": null,
+        "last_z": 0.4239828586578369,
+        "start_date": "2021-04-16 07:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "MANTA_USDT": {
+        "symbol": "MANTA_USDT",
+        "status": "SUCCESS",
+        "rows": 16699,
+        "error": null,
+        "last_z": 1.233916997909546,
+        "start_date": "2024-02-19 14:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "MEME_USDT": {
+        "symbol": "MEME_USDT",
+        "status": "SUCCESS",
+        "rows": 18525,
+        "error": null,
+        "last_z": 0.6677483320236206,
+        "start_date": "2023-12-05 12:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "METIS_USDT": {
+        "symbol": "METIS_USDT",
+        "status": "SUCCESS",
+        "rows": 15409,
+        "error": null,
+        "last_z": 1.553328275680542,
+        "start_date": "2024-04-13 08:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "MINA_USDT": {
+        "symbol": "MINA_USDT",
+        "status": "SUCCESS",
+        "rows": 24982,
+        "error": null,
+        "last_z": 0.8530523180961609,
+        "start_date": "2023-03-11 11:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "MKR_USDT": {
+        "symbol": "MKR_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 0.0,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "NEAR_USDT": {
         "symbol": "NEAR_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.2722008228302002,
+        "last_z": 0.5094649195671082,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "NEO_USDT": {
+        "symbol": "NEO_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 0.9359327554702759,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "NOT_USDT": {
+        "symbol": "NOT_USDT",
+        "status": "SUCCESS",
+        "rows": 13843,
+        "error": null,
+        "last_z": 0.9299946427345276,
+        "start_date": "2024-06-17 14:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "OCEAN_USDT": {
+        "symbol": "OCEAN_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 0.0,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "OP_USDT": {
         "symbol": "OP_USDT",
         "status": "SUCCESS",
-        "rows": 30315,
+        "rows": 31003,
         "error": null,
-        "last_z": -1.7878636121749878,
+        "last_z": 1.0646018981933594,
         "start_date": "2022-07-03 14:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "PENDLE_USDT": {
+        "symbol": "PENDLE_USDT",
+        "status": "SUCCESS",
+        "rows": 20887,
+        "error": null,
+        "last_z": 0.803988516330719,
+        "start_date": "2023-08-29 02:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "PEOPLE_USDT": {
+        "symbol": "PEOPLE_USDT",
+        "status": "SUCCESS",
+        "rows": 34829,
+        "error": null,
+        "last_z": 1.073617935180664,
+        "start_date": "2022-01-25 04:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "PYTH_USDT": {
+        "symbol": "PYTH_USDT",
+        "status": "SUCCESS",
+        "rows": 18067,
+        "error": null,
+        "last_z": 0.2507171332836151,
+        "start_date": "2023-12-24 14:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "RENDER_USDT": {
+        "symbol": "RENDER_USDT",
+        "status": "SUCCESS",
+        "rows": 12143,
+        "error": null,
+        "last_z": -2.072920083999634,
+        "start_date": "2024-08-27 10:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "RUNE_USDT": {
+        "symbol": "RUNE_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 2.210423469543457,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "SAND_USDT": {
+        "symbol": "SAND_USDT",
+        "status": "SUCCESS",
+        "rows": 42818,
+        "error": null,
+        "last_z": 1.1078619956970215,
+        "start_date": "2021-02-26 07:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "SEI_USDT": {
         "symbol": "SEI_USDT",
         "status": "SUCCESS",
-        "rows": 19719,
+        "rows": 20407,
         "error": null,
-        "last_z": -1.0458201169967651,
+        "last_z": 0.7419245839118958,
         "start_date": "2023-09-18 02:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "SNX_USDT": {
+        "symbol": "SNX_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 0.5139383673667908,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "SOL_USDT": {
         "symbol": "SOL_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.441934585571289,
+        "last_z": 0.6326346397399902,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "STRK_USDT": {
         "symbol": "STRK_USDT",
         "status": "SUCCESS",
-        "rows": 15216,
+        "rows": 15904,
         "error": null,
-        "last_z": -1.9551783800125122,
+        "last_z": 1.1280689239501953,
         "start_date": "2024-03-23 17:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "STX_USDT": {
+        "symbol": "STX_USDT",
+        "status": "SUCCESS",
+        "rows": 24643,
+        "error": null,
+        "last_z": -1.9289754629135132,
+        "start_date": "2023-03-25 14:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "SUI_USDT": {
         "symbol": "SUI_USDT",
         "status": "SUCCESS",
-        "rows": 22249,
+        "rows": 22937,
         "error": null,
-        "last_z": -1.4504867792129517,
+        "last_z": -0.2492307871580124,
         "start_date": "2023-06-04 16:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "TAO_USDT": {
+        "symbol": "TAO_USDT",
+        "status": "SUCCESS",
+        "rows": 14683,
+        "error": null,
+        "last_z": -1.7195930480957031,
+        "start_date": "2024-05-13 14:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "THETA_USDT": {
+        "symbol": "THETA_USDT",
+        "status": "FAILED",
+        "rows": 0,
+        "error": "Unable to allocate 3.64 MiB for an array with shape (11, 43401) and data type float64"
     },
     "TIA_USDT": {
         "symbol": "TIA_USDT",
+        "status": "FAILED",
+        "rows": 0,
+        "error": "Unable to allocate 1.56 MiB for an array with shape (11, 18591) and data type float64"
+    },
+    "TON_USDT": {
+        "symbol": "TON_USDT",
         "status": "SUCCESS",
-        "rows": 17903,
+        "rows": 15669,
         "error": null,
-        "last_z": -1.3179523944854736,
-        "start_date": "2023-12-02 18:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "last_z": 1.9106078147888184,
+        "start_date": "2024-04-02 12:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "TRX_USDT": {
         "symbol": "TRX_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": 0.9203875064849854,
+        "last_z": 1.7584458589553833,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "UNI_USDT": {
         "symbol": "UNI_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.3383736610412598,
+        "last_z": 0.7615178227424622,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
-    "XLM_USDT": {
-        "symbol": "XLM_USDT",
+    "WIF_USDT": {
+        "symbol": "WIF_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 16699,
         "error": null,
-        "last_z": -1.5576750040054321,
-        "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "last_z": 0.47072187066078186,
+        "start_date": "2024-02-19 14:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "WLD_USDT": {
+        "symbol": "WLD_USDT",
+        "status": "SUCCESS",
+        "rows": 20973,
+        "error": null,
+        "last_z": 0.8119363784790039,
+        "start_date": "2023-08-25 12:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     },
     "XRP_USDT": {
         "symbol": "XRP_USDT",
         "status": "SUCCESS",
-        "rows": 42713,
+        "rows": 43401,
         "error": null,
-        "last_z": -1.0819745063781738,
+        "last_z": 0.7406887412071228,
         "start_date": "2021-02-02 00:00:00+00:00",
-        "end_date": "2025-12-17 16:00:00+00:00"
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "XTZ_USDT": {
+        "symbol": "XTZ_USDT",
+        "status": "SUCCESS",
+        "rows": 43401,
+        "error": null,
+        "last_z": 0.34534135460853577,
+        "start_date": "2021-02-02 00:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
+    },
+    "ZK_USDT": {
+        "symbol": "ZK_USDT",
+        "status": "SUCCESS",
+        "rows": 13078,
+        "error": null,
+        "last_z": 0.5294897556304932,
+        "start_date": "2024-07-19 11:00:00+00:00",
+        "end_date": "2026-01-15 08:00:00+00:00"
     }
 }

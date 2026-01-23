@@ -23,29 +23,39 @@ for p in [DATA_PATH, CHECKPOINT_PATH, LOG_PATH]:
     p.mkdir(parents=True, exist_ok=True)
 
 SYMBOLS = [
-    # 1. MAJOR 
+    # --- TOP TIER (The Giants) ---
     "BTC/USDT", "ETH/USDT", "BNB/USDT", "SOL/USDT", "XRP/USDT", "ADA/USDT",
+    "DOGE/USDT", "TRX/USDT", "LINK/USDT", "AVAX/USDT", "DOT/USDT", "LTC/USDT",
+    "BCH/USDT", "UNI/USDT", "MATIC/USDT", "NEAR/USDT", "APT/USDT", "ICP/USDT",
     
-    # 2. LEGACY L1 
-    "LTC/USDT", "BCH/USDT", "ETC/USDT", "EOS/USDT", "XLM/USDT", "TRX/USDT", 
-    "DOT/USDT", "ATOM/USDT", "LINK/USDT", "AVAX/USDT",
+    # --- LAYER 2 & SCALING ---
+    "OP/USDT", "ARB/USDT", "STRK/USDT", "IMX/USDT", "LDO/USDT", "STX/USDT",
+    "MANTLE/USDT", "ZK/USDT", "MANTA/USDT", "METIS/USDT",
     
-    # 3. NEW L1 
-    "APT/USDT", "SUI/USDT", "SEI/USDT", "TIA/USDT", "INJ/USDT", "NEAR/USDT",
+    # --- MEME COIN (Volatility Sources) ---
+    "SHIB/USDT", "PEPE/USDT", "1000BONK/USDT", "1000FLOKI/USDT", "WIF/USDT",
+    "MEME/USDT", "PEOPLE/USDT", "BOME/USDT", "1000SATS/USDT", "NOT/USDT",
     
-    # 4. LAYER 2 
-    "OP/USDT", "ARB/USDT", "MATIC/USDT", "STRK/USDT",
+    # --- AI & DATA ---
+    "RNDR/USDT", "FET/USDT", "WLD/USDT", "GRT/USDT", "FIL/USDT", "AR/USDT",
+    "ARKM/USDT", "OCEAN/USDT", "AGIX/USDT", "TAO/USDT",
     
-    # 5. MEME 
-    "DOGE/USDT", "SHIB/USDT", "PEPE/USDT", "1000BONK/USDT", "1000FLOKI/USDT",
+    # --- DEFI & INFRA ---
+    "AAVE/USDT", "MKR/USDT", "SNX/USDT", "CRV/USDT", "COMP/USDT", "DYDX/USDT",
+    "INJ/USDT", "RUNE/USDT", "ENA/USDT", "JUP/USDT", "PYTH/USDT", "PENDLE/USDT",
     
-    # 6. AI & DEFI & LSD (Sector Correlations)
-    "RNDR/USDT", "FET/USDT", "LDO/USDT", "UNI/USDT", "AAVE/USDT", "FIL/USDT", "ICP/USDT"
+    # --- GAMEFI & METAVERSE ---
+    "GALA/USDT", "SAND/USDT", "MANA/USDT", "AXS/USDT", "APE/USDT", "CHZ/USDT",
+    "RENDER/USDT", "BEAMX/USDT",
+    
+    # --- NEW LAYER 1 & HIGH PERFORMANCE ---
+    "SUI/USDT", "SEI/USDT", "TIA/USDT", "TON/USDT", "KAS/USDT", "FANTOM/USDT",
+    "ALGO/USDT", "EGLD/USDT", "HBAR/USDT", "MINA/USDT", "EOS/USDT", "XTZ/USDT",
+    "ETC/USDT", "THETA/USDT", "NEO/USDT"
 ]
 
 TIMEFRAME = "1h"
 START_DATE_STR = "2021-01-01T00:00:00Z"
-# Fix lỗi Timestamp cũ: Dùng pd.Timestamp an toàn hơn
 START_TS = int(pd.Timestamp(START_DATE_STR).timestamp() * 1000)
 MAX_WORKERS = 3 
 
@@ -131,14 +141,14 @@ def align_and_clean_ohlcv(df):
     df = df.set_index("timestamp").sort_index()
     df = df[~df.index.duplicated(keep='first')]
     
-    # Lấy Start/End thực tế của Coin đó (Ví dụ ARB bắt đầu 2023, BTC bắt đầu 2021)
+    # Lấy Start/End thực tế của Coin đó
     start_time = df.index.min()
     end_time = df.index.max()
     
     # Tạo khung giờ chuẩn 1H
     master_idx = pd.date_range(start=start_time, end=end_time, freq=TIMEFRAME.replace('h', 'h'), tz="UTC")
     
-    # Reindex (Những giờ bị thiếu giữa chừng sẽ sinh ra NaN)
+    # Reindex 
     df = df.reindex(master_idx)
     df.index.name = "timestamp"
     df = df.reset_index()
@@ -302,7 +312,7 @@ def process_symbol(symbol):
         # Funding: Merge Backward (Lấy giá trị quá khứ gần nhất)
         if fund is not None:
             fund = fund.sort_values("timestamp")
-            df = pd.merge_asof(df, fund, on="timestamp", direction="nearest", tolerance=pd.Timedelta("3h"))
+            df = pd.merge_asof(df, fund, on="timestamp", direction="backward", tolerance=pd.Timedelta("3h"))
             
         # Merge các metrics khác
         for m_df in [oi, ls, taker]:

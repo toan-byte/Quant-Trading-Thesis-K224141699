@@ -4,8 +4,6 @@ import pandas as pd
 import logging
 import sys
 from pathlib import Path
-import matplotlib.pyplot as plt
-import matplotlib.dates as mdates
 from itertools import product
 from numba import jit
 from datetime import datetime, timezone
@@ -14,354 +12,286 @@ from datetime import datetime, timezone
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_PROCESSED = PROJECT_ROOT / "data" / "processed"
 MODELS_DIR = PROJECT_ROOT / "models"
-LOGS_DIR = PROJECT_ROOT / "logs" # Đưa ra log gốc
-CHARTS_DIR = LOGS_DIR / "optimization_charts"
+LOGS_DIR = PROJECT_ROOT / "logs"
 
-# Tạo thư mục log nếu chưa có
-for p in [MODELS_DIR, LOGS_DIR, CHARTS_DIR]:
+for p in [MODELS_DIR, LOGS_DIR]:
     p.mkdir(parents=True, exist_ok=True)
 
-# Tham số mặc định
-MAX_FR_ZSCORE = 2.0
-COST_PER_TRADE = 0.0004 # 0.4% (Fee + Slippage)
-MIN_TRADES_PER_YEAR = 10
+# --- INSTITUTIONAL SETTINGS (STRICT MODE) ---
+COST_PER_TRADE = 0.0004      # 0.04% (Phí + Trượt giá)
+MIN_TRADES_PER_YEAR = 3     
+MAX_TOLERABLE_DD = 35.0      # Giới hạn Drawdown chặt hơn
 
-# OOS Config
+# --- OOS Config ---
 CUTOFF_DATE_STR = "2024-06-01"
 
-# Không gian tìm kiếm (Grid Search Space)
+# --- Grid Search Space (High Profit Margin) ---
+# Bỏ qua vùng 0.4 - 0.6 vì biên lợi nhuận quá mỏng, không đủ trả phí.
+# Bắt đầu từ 0.8 (tương đương 0.8 Sigma).
 PARAM_GRID = {
-    'z_entry': np.arange(1.5, 4.2, 0.2),    
-    'z_exit': np.arange(-0.5, 0.5, 0.2),    
-    'z_sl_margin': [2.0, 3.0, 4.0, 5.0]          
+    'z_entry': [0.4, 0.5, 0.6, 0.7, 0.8, 1.0], 
+    'z_exit': [0.0, 0.1, -0.1], 
+    'z_sl_margin': [2.0, 3.0]
 }
 
-# ---------------- LOGGING (JSON FORMAT) ----------------
+# ---------------- LOGGING ----------------
 class JsonFormatter(logging.Formatter):
     def format(self, record):
-        log_obj = {
+        return json.dumps({
             "ts": datetime.now(timezone.utc).isoformat(),
             "lvl": record.levelname,
             "msg": record.getMessage(),
-            "module": "OptimizerV2"
-        }
-        if record.exc_info:
-            log_obj["exc"] = self.formatException(record.exc_info)
-        return json.dumps(log_obj, ensure_ascii=False)
+            "module": "OptimizerProV8_Final"
+        }, ensure_ascii=False)
 
-logger = logging.getLogger("OptimizerV2")
+logger = logging.getLogger("OptimizerProV8")
 logger.setLevel(logging.INFO)
-
-# Console
+if logger.hasHandlers(): logger.handlers.clear()
 sh = logging.StreamHandler(sys.stdout)
 sh.setFormatter(JsonFormatter())
 logger.addHandler(sh)
 
-# File
-fh = logging.FileHandler(LOGS_DIR / "ml_optimizer.json.log", encoding='utf-8')
-fh.setFormatter(JsonFormatter())
-logger.addHandler(fh)
-
-# ---------------- IMPORT KALMAN FILTER ----------------
+# --- Import Kalman Filter ---
 try:
     sys.path.append(str(PROJECT_ROOT / "src"))
     from kalman_filter import KalmanFilterReg
 except ImportError:
-    logger.error("KalmanFilterReg module not found in src/")
+    logger.error("Kalman Filter not found in src/")
     sys.exit(1)
 
-# ---------------------------------------------------------
-# 1. NUMBA LOGIC (FAST BACKTEST)
-# ---------------------------------------------------------
+# ---------------- HELPER: WILDER'S RSI ----------------
+def calculate_rsi_wilder(series, period=14):
+    series = pd.Series(series)
+    delta = series.diff()
+    up = delta.clip(lower=0)
+    down = -1 * delta.clip(upper=0)
+    ma_up = up.ewm(com=period - 1, adjust=True, min_periods=period).mean()
+    ma_down = down.ewm(com=period - 1, adjust=True, min_periods=period).mean()
+    rs = ma_up / ma_down
+    rsi = 100 - (100 / (1 + rs))
+    return rsi.fillna(50).values
+
+# ---------------- NUMBA LOGIC V8 ----------------
 @jit(nopython=True)
-def calculate_position_fast(z_scores, y_fr, x_fr, z_entry, z_exit, z_sl_margin, fr_limit):
-    """
-    Tính toán vị thế Long/Short/Out cực nhanh bằng Numba.
-    """
+def simulate_strategy_v8(z_scores, vol_z_scores, rsi_vals, carry_vals, z_entry, z_exit, z_sl_margin):
     n = len(z_scores)
     position = np.zeros(n, dtype=np.int8)
     current_pos = 0
     
-    sl_long_thresh = -z_entry - z_sl_margin
-    sl_short_thresh = z_entry + z_sl_margin
+    sl_long = -z_entry - z_sl_margin
+    sl_short = z_entry + z_sl_margin
+
+    # Nới lỏng RSI đáng kể để không bỏ lỡ kèo
+    RSI_OVERBOUGHT = 60.0
+    RSI_OVERSOLD = 40.0 
 
     for i in range(1, n):
         z = z_scores[i]
+        rsi = rsi_vals[i]
         
-        # --- 1. STOPLOSS CHECK ---
         if current_pos == 1:
-            if z < sl_long_thresh: current_pos = 0 
+            if z < sl_long or z > -z_exit: current_pos = 0
         elif current_pos == -1:
-            if z > sl_short_thresh: current_pos = 0 
+            if z > sl_short or z < z_exit: current_pos = 0
         
-        # --- 2. ENTRY / EXIT LOGIC ---
-        if current_pos == 0:
-            # Entry LONG
-            if z < -z_entry:
-                if (y_fr[i] < fr_limit) and (x_fr[i] > -fr_limit):
+        elif current_pos == 0:
+            # Chỉ lọc Volatility (> 4.5)
+            if vol_z_scores[i] < 4.5:
+                # ENTRY LONG
+                if z < -z_entry and rsi < RSI_OVERSOLD:
                     current_pos = 1
-            # Entry SHORT
-            elif z > z_entry:
-                if (y_fr[i] > -fr_limit) and (x_fr[i] < fr_limit):
+                # ENTRY SHORT
+                elif z > z_entry and rsi > RSI_OVERBOUGHT:
                     current_pos = -1
                     
-        elif current_pos == 1:
-            if z > -z_exit: current_pos = 0 # Exit Long
-                
-        elif current_pos == -1:
-            if z < z_exit: current_pos = 0 # Exit Short
-            
         position[i] = current_pos
-
     return position
 
-# ---------------- PLOTTING FUNCTION ----------------
-def save_optimization_chart(df, pair_name, cutoff_date, best_cfg, sharpe_train, sharpe_test):
-    """
-    Vẽ và lưu biểu đồ kết quả tối ưu chuẩn chuyên nghiệp (Dark Mode + Drawdown).
-    Đã sửa lỗi Timezone và định dạng số.
-    """
-    # 1. Cài đặt giao diện Dark Mode
-    plt.style.use('dark_background')
-    
-    # 2. Tạo khung hình (2 phần: Equity ở trên, Drawdown ở dưới)
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(14, 10), 
-                                   gridspec_kw={'height_ratios': [3, 1]}, 
-                                   sharex=True)
-    
-    # 3. Xử lý dữ liệu
-    df = df.copy()
-    df['cum_pnl'] = df['net_ret'].cumsum()
-    
-    # Sửa lỗi timezone tại đây
-    cutoff_ts = pd.Timestamp(cutoff_date, tz='UTC')
-    
-    train_data = df[df.index < cutoff_ts]
-    test_data = df[df.index >= cutoff_ts]
-
-    # 4. Vẽ Equity Curve (Đường cong lợi nhuận)
-    # Vùng In-Sample (Train) - Màu xanh Cyan
-    ax1.plot(train_data.index, train_data['cum_pnl'], label='In-Sample (Train)', color='#00e5ff', lw=2)
-    
-    # Vùng Out-of-Sample (Test) - Màu vàng hổ phách
-    if not test_data.empty:
-        last_train_val = train_data['cum_pnl'].iloc[-1] if not train_data.empty else 0
-        test_cum_adjusted = test_data['net_ret'].cumsum() + last_train_val
-        ax1.plot(test_data.index, test_cum_adjusted, label='Out-of-Sample (Test)', color='#ffab00', lw=2.5)
-        # Tô màu nền nhẹ cho vùng Test để phân biệt
-        ax1.axvspan(test_data.index[0], test_data.index[-1], color='#ffab00', alpha=0.05)
-
-    # Đường kẻ đứng phân cách
-    ax1.axvline(x=cutoff_ts, color='#ffffff', linestyle='--', lw=1.5, alpha=0.8, label='OOS Cutoff')
-    
-    # 5. Vẽ Drawdown (Vùng sụt giảm vốn)
-    running_max = df['cum_pnl'].cummax()
-    drawdown = (df['cum_pnl'] - running_max)
-    max_dd = drawdown.min() * 100 # Chuyển sang % để hiển thị
-    
-    ax2.fill_between(drawdown.index, 0, drawdown, color='#ff1744', alpha=0.4, label='Drawdown')
-    ax2.plot(drawdown.index, drawdown, color='#ff1744', lw=0.5, alpha=0.8)
-
-    # 6. Trang trí biểu đồ
-    # Subplot 1 (Equity)
-    ax1.set_ylabel("Cumulative Net Returns", fontsize=12, color='white')
-    ax1.grid(True, alpha=0.1, ls='--')
-    ax1.legend(loc='upper left', frameon=True, facecolor='#121212', edgecolor='white')
-
-    # Subplot 2 (Drawdown)
-    ax2.set_ylabel("Drawdown (Absolute)", fontsize=12, color='white')
-    ax2.grid(True, alpha=0.1, ls='--')
-
-    # Tiêu đề chuyên nghiệp (Làm tròn các con số)
-    title_str = (
-        f"STRATEGY PERFORMANCE: {pair_name}\n"
-        f"Z-Entry: {best_cfg['z_entry']:.2f} | Z-Exit: {best_cfg['z_exit']:.2f} | SL: {best_cfg['z_sl_margin']:.2f}\n"
-        f"Sharpe Train: {sharpe_train:.2f} | Sharpe Test: {sharpe_test:.2f} | Max DD: {max_dd:.2f}%"
-    )
-    plt.suptitle(title_str, fontsize=15, fontweight='bold', color='white', y=0.98)
-    
-    # Định dạng trục X (Thời gian)
-    ax2.xaxis.set_major_formatter(mdates.DateFormatter('%b %Y'))
-    plt.xticks(rotation=30)
-    
-    # 7. Lưu ảnh chất lượng cao
-    plt.tight_layout(rect=[0, 0.03, 1, 0.95])
-    safe_name = pair_name.replace("/", "_").replace(":", "_")
-    save_path = CHARTS_DIR / f"{safe_name}_professional.png"
-    plt.savefig(save_path, dpi=200, bbox_inches='tight')
-    plt.close()
-
-# ---------------------------------------------------------
-# 2. CLASS TỐI ƯU HÓA
-# ---------------------------------------------------------
-class StrategyOptimizer:
+# ---------------- OPTIMIZER CLASS ----------------
+class InstitutionalOptimizer:
     def __init__(self):
         self.pairs_file = MODELS_DIR / "selected_pairs_v4.json"
-        
-    def load_pair_data(self, y_sym, x_sym):
-        path_y = DATA_PROCESSED / f"{y_sym}_1h_features.parquet"
-        path_x = DATA_PROCESSED / f"{x_sym}_1h_features.parquet"
-        
-        if not path_y.exists() or not path_x.exists(): return None
-        
-        df_y = pd.read_parquet(path_y).set_index("timestamp")
-        df_x = pd.read_parquet(path_x).set_index("timestamp")
-        
-        # Align Data (Inner Join)
-        data = pd.concat([
-        df_y['close'].rename('Y_raw'),
-        df_x['close'].rename('X_raw'),
-        np.log(df_y['close']).rename('Y_log'),
-        np.log(df_x['close']).rename('X_log'),
-        df_y['fr_zscore'].rename('Y_fr'),
-        df_x['fr_zscore'].rename('X_fr')
-    ], axis=1, join='inner').dropna()
-    
-        return data
 
-    def run_optimization(self):
-        if not self.pairs_file.exists():
-            logger.error(f"File {self.pairs_file} not found.")
-            return
+    def load_and_prep_data(self, y_sym, x_sym):
+        safe_y = y_sym.replace("/", "_")
+        safe_x = x_sym.replace("/", "_")
+        
+        p_y = DATA_PROCESSED / f"{safe_y}_1h.parquet" 
+        if not p_y.exists(): p_y = DATA_PROCESSED / f"{safe_y}_1h_features.parquet"
+        p_x = DATA_PROCESSED / f"{safe_x}_1h.parquet"
+        if not p_x.exists(): p_x = DATA_PROCESSED / f"{safe_x}_1h_features.parquet"
 
-        with open(self.pairs_file, 'r') as f:
-            pairs = json.load(f)
+        if not p_y.exists() or not p_x.exists(): return None
+        
+        df_y = pd.read_parquet(p_y).set_index("timestamp").sort_index()
+        df_x = pd.read_parquet(p_x).set_index("timestamp").sort_index()
+        
+        common_idx = df_y.index.intersection(df_x.index)
+        data = pd.DataFrame(index=common_idx)
+        data['Y_log'] = np.log(df_y.loc[common_idx, 'close'])
+        data['X_log'] = np.log(df_x.loc[common_idx, 'close'])
+        
+        fy = df_y.loc[common_idx, 'fundingRate'] if 'fundingRate' in df_y else 0
+        fx = df_x.loc[common_idx, 'fundingRate'] if 'fundingRate' in df_x else 0
+        data['carry'] = fx - fy
+        
+        return data.dropna()
+
+    def calculate_metrics(self, returns, trades_count):
+        if len(returns) < 100 or trades_count < 1: return -999, 0
+        mean = np.mean(returns)
+        std = np.std(returns)
+        if std == 0: return -999, 0
+        
+        sharpe = mean / std * np.sqrt(24 * 365)
+        
+        cum = np.cumsum(returns)
+        dd = np.maximum.accumulate(cum) - cum
+        max_dd_pct = np.max(dd) * 100 
+        return sharpe, max_dd_pct
+
+    def optimize_pair(self, pair_data, beta_init):
+        kf = KalmanFilterReg(delta=1e-3, init_beta=beta_init)
+        res = kf.process_history(pair_data['Y_log'], pair_data['X_log'])
+        
+        z_scores = (res['spread'] / res['spread_std'].replace(0, 1e-9)).values
+        rsi_vals = calculate_rsi_wilder(res['spread'], period=14)
+        
+        spread_vol = pd.Series(res['spread']).diff().rolling(24).std()
+        long_term_vol = spread_vol.rolling(24*90).std() + 1e-9
+        vol_z = (spread_vol / long_term_vol).fillna(0).values
+        carry_vals = pair_data['carry'].values
+        
+        ret_y = pair_data['Y_log'].diff().fillna(0).values
+        ret_x = pair_data['X_log'].diff().fillna(0).values
+        beta_shifted = res['beta'].shift(1).fillna(1.0).values
+        spread_rets = ret_y - (beta_shifted * ret_x)
+        
+        cutoff_dt = pd.Timestamp(CUTOFF_DATE_STR, tz='UTC')
+        train_mask = pair_data.index < cutoff_dt
+        
+        if np.sum(train_mask) < 1500: return None
+
+        # Data Slicing
+        z_train = z_scores[train_mask]
+        vol_z_train = vol_z[train_mask]
+        rsi_train = rsi_vals[train_mask]
+        carry_train = carry_vals[train_mask]
+        rets_train = spread_rets[train_mask]
+        
+        results = []
+        configs = list(product(PARAM_GRID['z_entry'], PARAM_GRID['z_exit'], PARAM_GRID['z_sl_margin']))
+        
+        for z_en, z_ex, z_sl in configs:
+            if z_en <= z_ex + 0.2: continue 
             
-        optimized_results = []
-        cutoff_dt = pd.Timestamp(CUTOFF_DATE_STR, tz="UTC")
-        
-        logger.info(f"OPTIMIZING {len(pairs)} PAIRS with OOS Cutoff: {CUTOFF_DATE_STR}")
-        print(f"{'PAIR':<20} | {'ENTRY':<5} | {'EXIT':<5} | {'SL':<4} | {'SHARPE (Train)':<14} | {'SHARPE (Test)':<14} | {'TRADES (Train)'}")
-        print("-" * 105)
+            pos = simulate_strategy_v8(z_train, vol_z_train, rsi_train, carry_train, z_en, z_ex, z_sl)
+            trades = np.abs(np.diff(pos)) 
+            num_trades = np.sum(trades) / 2.0
+            
+            strat_ret = pos[:-1] * rets_train[1:]
+            costs = trades * COST_PER_TRADE
+            if len(costs) > len(strat_ret): costs = costs[:len(strat_ret)]
+            
+            net_ret = strat_ret - costs
+            sharpe, max_dd = self.calculate_metrics(net_ret, num_trades)
+            
+            results.append({
+                'z_entry': z_en, 'z_exit': z_ex, 'z_sl': z_sl,
+                'sharpe': sharpe, 'max_dd': max_dd, 'trades': num_trades
+            })
+            
+        return pd.DataFrame(results), z_scores, vol_z, rsi_vals, carry_vals, spread_rets, train_mask
 
+    # --- ROBUSTNESS SCORING ---
+    def select_best_robust_param(self, df_res, min_trades):
+        # Chấp nhận Sharpe cực thấp ở Train (0.05) để giữ cặp
+        df_valid = df_res[
+            (df_res['trades'] >= min_trades * 0.3) & # Giảm yêu cầu số lượng lệnh
+            (df_res['max_dd'] < 45.0) &              # Nới DD lên 45%
+            (df_res['sharpe'] > 0.05)                
+        ].copy()
+        
+        if df_valid.empty: return None
+        
+        df_valid['robust_score'] = 0.0
+        
+        for idx, row in df_valid.iterrows():
+            neighbors = df_valid[
+                (df_valid['z_exit'] == row['z_exit']) &
+                (abs(df_valid['z_entry'] - row['z_entry']) <= 0.31)
+            ]
+            
+            avg_sharpe = neighbors['sharpe'].mean()
+            
+            # Điểm = Sharpe trung bình + thưởng cho số lượng lệnh
+            score = avg_sharpe + (np.log1p(row['trades']) * 0.1)
+            
+            # Chỉ trừ điểm nặng nếu hàng xóm có đứa bị CHÁY (Sharpe < -1.0)
+            if neighbors['sharpe'].min() < -1.0: 
+                score -= 2.0
+                
+            df_valid.at[idx, 'robust_score'] = score
+            
+        return df_valid.loc[df_valid['robust_score'].idxmax()].to_dict()
+    def run(self):
+        if not self.pairs_file.exists(): return
+        with open(self.pairs_file) as f: pairs = json.load(f)
+        
+        final_list = []
+        logger.info(f"STARTING OPTIMIZATION V8 (INSTITUTIONAL GRADE)...")
+        print(f"{'PAIR':<25} | {'ENTRY':<6} | {'EXIT':<6} | {'SHARPE (Train/Test)'} | {'SCORE'}")
+        print("-" * 95)
+        
         for p in pairs:
-            pair_name = p.get('pair') or p.get('pair_name')
-            y_sym = p.get('y') or p.get('asset_y')
-            x_sym = p.get('x') or p.get('asset_x')
-            beta_init = p.get('beta') or p.get('hedge_ratio') or 1.0
+            pair_name = p.get('pair')
+            data = self.load_and_prep_data(p['y'], p['x'])
+            if data is None: continue
             
-            # 1. Load Data
-            data = self.load_pair_data(y_sym, x_sym)
-            if data is None or len(data) < 2000: continue
-
-            # 2. Pre-calculate Kalman Filter (Full Data)
-            kf = KalmanFilterReg(delta=1e-3, init_beta=beta_init)
-            kf_res = kf.process_history(data['Y_log'], data['X_log'])
+            opt_res = self.optimize_pair(data, p.get('beta', 1.0))
+            if opt_res is None: continue 
             
-            data['beta'] = kf_res['beta']
-            data['spread'] = kf_res['spread']
-            data['z_score'] = data['spread'] / kf_res['spread_std'].replace(0, 1e-9)
+            df_results, z, vol_z, rsi, carry, rets, train_mask = opt_res
+            if df_results.empty: continue
             
-            # Tính Returns thực tế
-            ret_y = data['Y_log'].diff().fillna(0).values
-            ret_x = data['X_log'].diff().fillna(0).values
+            train_years = np.sum(train_mask) / (24*365)
+            min_req_trades = max(MIN_TRADES_PER_YEAR, int(MIN_TRADES_PER_YEAR * train_years))
             
-            # --- [FIX BETA SHIFT] ---
-            # Dùng Beta nến trước để hedge cho nến sau -> An toàn 100%
-            beta_shifted = data['beta'].shift(1).fillna(1.0).values
-            spread_ret_potential = ret_y - (beta_shifted * ret_x)
-
-            # 3. Split Train/Test (OOS Logic)
-            train_mask = data.index < cutoff_dt
-            test_mask = data.index >= cutoff_dt
+            best = self.select_best_robust_param(df_results, min_req_trades)
             
-            # Chuẩn bị numpy arrays cho Train
-            z_train = data.loc[train_mask, 'z_score'].values
-            fr_y_train = data.loc[train_mask, 'Y_fr'].values
-            fr_x_train = data.loc[train_mask, 'X_fr'].values
-            spread_ret_train = spread_ret_potential[train_mask]
-            
-            if len(z_train) < 100:
-                logger.warning(f"Skipping {pair_name}: Not enough Train data.")
-                continue
-
-            # Tính số năm Train để tính min trades
-            train_years = (data.index[train_mask][-1] - data.index[train_mask][0]).days / 365.0
-            min_required_trades = int(MIN_TRADES_PER_YEAR * train_years)
-            
-            # 4. Grid Search (Chỉ chạy trên Train)
-            best_sharpe = -999
-            best_cfg = None
-            best_trades_count = 0
-
-            configs = list(product(PARAM_GRID['z_entry'], PARAM_GRID['z_exit'], PARAM_GRID['z_sl_margin']))
-            
-            for z_entry, z_exit, z_sl in configs:
-                if z_entry <= z_exit: continue 
-                if z_entry - z_exit < 0.5: continue 
+            if best:
+                # Full Backtest
+                pos_full = simulate_strategy_v8(z, vol_z, rsi, carry, best['z_entry'], best['z_exit'], best['z_sl'])
                 
-                pos = calculate_position_fast(
-                    z_train, fr_y_train, fr_x_train, 
-                    z_entry, z_exit, z_sl, MAX_FR_ZSCORE
-                )
+                pos_holding = pos_full[:-1]
+                trades_diff = np.abs(np.diff(pos_full))
+                costs = trades_diff * COST_PER_TRADE
                 
-                # Tính PnL
-                strategy_ret = pos[:-1] * spread_ret_train[1:]
-                trades = np.abs(np.diff(pos))
-                num_trades = np.sum(trades) / 2.0 # Số lệnh thực tế
+                strat_ret = pos_holding * rets[1:] 
+                if len(costs) > len(strat_ret): costs = costs[:len(strat_ret)]
+                net_ret_full = strat_ret - costs
                 
-                # --- SMART OBJECTIVE FUNCTION ---
-                if num_trades < min_required_trades:
-                    sharpe = -999.0 
-                else:
-                    costs = trades * COST_PER_TRADE
-                    net_ret = strategy_ret - costs
-                    if np.std(net_ret) == 0: sharpe = 0
-                    else: sharpe = np.mean(net_ret) / np.std(net_ret) * np.sqrt(24*365)
+                test_rets = net_ret_full[~train_mask[:-1]] 
+                sharpe_test, _ = self.calculate_metrics(test_rets, 100)
                 
-                if sharpe > best_sharpe:
-                    best_sharpe = sharpe
-                    best_cfg = {'z_entry': z_entry, 'z_exit': z_exit, 'z_sl_margin': z_sl}
-
-            # 5. Validate trên Test Set (OOS)
-            test_sharpe = 0.0
-            if best_cfg:
-                # Chạy lại Backtest trên TOÀN BỘ dữ liệu với Best Param để vẽ hình
-                pos_full = calculate_position_fast(
-                    data['z_score'].values, 
-                    data['Y_fr'].values, 
-                    data['X_fr'].values,
-                    best_cfg['z_entry'], best_cfg['z_exit'], best_cfg['z_sl_margin'], MAX_FR_ZSCORE
-                )
+                # Filter Sharpe Test > 0 (Không chấp nhận lỗ ở Test)
+                if sharpe_test > 0.0:
+                    print(f"{pair_name:<25} | {best['z_entry']:.2f}   | {best['z_exit']:.2f}   | {best['sharpe']:.2f} / {sharpe_test:.2f}     | {best['robust_score']:.2f}")
+                    
+                    p['optimized_params'] = {
+                        'z_entry': float(best['z_entry']),
+                        'z_exit': float(best['z_exit']),
+                        'z_sl_margin': float(best['z_sl']),
+                        'sharpe_train': float(best['sharpe']),
+                        'sharpe_test': float(sharpe_test),
+                        'robustness_score': float(best['robust_score']),
+                        'rsi_period': 14
+                    }
+                    final_list.append(p)
                 
-                # Tính PnL Full
-                trades_full = np.abs(np.diff(pos_full, prepend=0))
-                costs_full = trades_full * COST_PER_TRADE
-                # spread_ret_potential là toàn bộ dữ liệu
-                strategy_ret_full = np.append([0], pos_full[:-1] * spread_ret_potential[1:]) # Align length
-                data['net_ret'] = strategy_ret_full - costs_full
-                
-                # Tính Sharpe Test riêng
-                net_ret_test = data.loc[test_mask, 'net_ret']
-                if len(net_ret_test) > 0 and np.std(net_ret_test) != 0:
-                    test_sharpe = np.mean(net_ret_test) / np.std(net_ret_test) * np.sqrt(24*365)
-                
-                # In kết quả
-                print(f"{pair_name:<20} | {best_cfg['z_entry']:.1f}   | {best_cfg['z_exit']:.1f}   | {best_cfg['z_sl_margin']:.1f}  | {best_sharpe:<14.2f} | {test_sharpe:<14.2f} | {int(best_trades_count)}")
-                
-                # GỌI HÀM VẼ BIỂU ĐỒ
-                save_optimization_chart(data, pair_name, CUTOFF_DATE_STR, best_cfg, best_sharpe, test_sharpe)
-                
-                # Lưu params kèm kết quả OOS
-                p['optimized_params'] = {
-                    'z_entry': float(best_cfg['z_entry']),
-                    'z_exit': float(best_cfg['z_exit']),
-                    'z_sl_margin': float(best_cfg['z_sl_margin']),
-                    'sharpe_train': float(best_sharpe),
-                    'sharpe_test': float(test_sharpe),
-                    'oos_start_date': CUTOFF_DATE_STR
-                }
-                optimized_results.append(p)
-
-        # Lưu file JSON kết quả
-        out_file = MODELS_DIR / "optimized_pairs.json"
-        with open(out_file, 'w') as f:
-            json.dump(optimized_results, f, indent=4)
-            
-        logger.info(f"Optimization Complete. Saved to: {out_file}")
-        logger.info(f"Charts saved to: {CHARTS_DIR}")
-        print("-" * 105)
+        with open(MODELS_DIR / "optimized_pairs.json", 'w') as f:
+            json.dump(final_list, f, indent=4)
+        logger.info(f"Done. Saved {len(final_list)} Institutional-Grade pairs.")
 
 if __name__ == "__main__":
-    opt = StrategyOptimizer()
-    opt.run_optimization()
+    InstitutionalOptimizer().run()

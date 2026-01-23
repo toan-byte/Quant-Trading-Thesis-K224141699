@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PROCESSED_PATH = PROJECT_ROOT / "data" / "processed"
 MODEL_DIR = PROJECT_ROOT / "models"
-LOG_PATH = PROJECT_ROOT / "logs" # Đưa ra log gốc
+LOG_PATH = PROJECT_ROOT / "logs" 
 
 # Tạo thư mục nếu chưa có
 for p in [MODEL_DIR, LOG_PATH]:
@@ -26,7 +26,7 @@ MIN_LOG_LIQUIDITY = 15.0    # Lọc coin rác thanh khoản thấp
 MAX_PAIRS = 100             # Giới hạn số cặp tối đa để ML chạy cho nhanh
 P_VALUE_THRESHOLD = 0.15    # Cointegration p-value < 0.2 (Khá chặt)
 HURST_THRESHOLD = 0.70      # < 0.5 là Mean Reverting, < 0.75 là chấp nhận được
-MIN_OVERLAP_HOURS = 720 # Cần ít nhất 1 tháng dữ liệu chung
+MIN_OVERLAP_HOURS = 720     # Cần ít nhất 1 tháng dữ liệu chung
 MAX_HALF_LIFE = 336
 MIN_HALF_LIFE = 6.0
 
@@ -236,7 +236,7 @@ class PairSelectorV5:
                 "overlap_days": int(len(common_idx) / 24)
             })
 
-        # Sort by P-Value (Càng nhỏ càng tốt - Mean Reverting càng mạnh)
+        # Sort by P-Value
         results.sort(key=lambda x: x['p_value'])
         
         # Chọn Top N cặp tốt nhất
@@ -255,8 +255,8 @@ class PairSelectorV5:
             json.dump(pairs, f, indent=4)
         logger.info(f"Saved {len(pairs)} pairs to {json_path}")
 
-        # 2. Save CSV Report cho User (Để bạn check)
-        csv_path = Path("data/logs/pair_selection_report.csv") # Giữ nguyên đường dẫn cũ để bạn dễ tìm
+        # 2. Save CSV Report cho User
+        csv_path = Path("data/logs/pair_selection_report.csv") 
         csv_path.parent.mkdir(parents=True, exist_ok=True)
         
         df_res = pd.DataFrame(pairs)
